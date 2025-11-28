@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeBattle 2025 - SECE</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#020617,#1e293b);color:#fff;min-height:100vh;}
+header {display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:rgba(0,0,0,0.3);backdrop-filter:blur(10px);}
+header img {height:50px;}
+nav {display:flex;gap:25px;}
+nav a {color:#fff;font-weight:600;text-decoration:none;font-size:18px;}
+nav a:hover {text-shadow:0 0 10px #14ffec;}
+.section {display:none;padding-bottom:60px;}
+.section.active {display:block;animation:fadeIn 1s ease;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+
+/* HOME PAGE */
+h1 {font-size:52px;text-align:center;text-shadow:0 0 20px #14ffec;margin-top:30px;}
+.content {
+  max-width:900px;margin:auto;background:rgba(0,0,0,0.45);padding:30px;
+  border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 0 25px rgba(0,255,255,0.4);
+}
+.quote {font-size:24px;text-align:center;margin-top:20px;color:#ffeb3b;text-shadow:0 0 10px #ffeb3b;}
+.btn {display:block;width:fit-content;margin:30px auto;padding:14px 30px;font-size:20px;
+  background:#14ffec;color:#000;text-decoration:none;border-radius:10px;font-weight:700;}
+.btn:hover {transform:scale(1.1);background:#0dcbc3;}
+
+/* REGISTRATION FORM */
+form {width:90%;max-width:520px;margin:auto;background:rgba(255,255,255,0.06);
+  padding:30px;border-radius:16px;backdrop-filter:blur(12px);}
+input,select {width:100%;padding:12px;margin:10px 0;background:rgba(0,0,0,0.55);
+  border:none;border-radius:10px;color:#fff;font-size:16px;}
+button {width:100%;padding:12px;background:linear-gradient(90deg,#00eaff,#00b8cc);
+  border:none;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer;color:#001;}
+button:hover {transform:translateY(-3px);}
+.error {color:#ff6b6b;font-size:13px;min-height:18px;}
+
+/* SUCCESS OVERLAY */
+.success-overlay {position:fixed;inset:0;background:rgba(2,6,23,0.85);display:none;
+  justify-content:center;align-items:center;z-index:9999;padding:20px;}
+.success-card {background:rgba(255,255,255,0.06);padding:28px;border-radius:12px;text-align:center;
+ box-shadow:0 10px 35px rgba(0,0,0,0.6);max-width:500px;width:100%;}
+.success-card h1 {font-size:32px;margin:0;}
+.success-card p {font-size:18px;margin-top:10px;}
+.success-card button {margin-top:20px;width:70%;}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="sece-logo.png" alt="SECE Logo">
+  <nav>
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#" onclick="showRegister()">Register</a>
+  </nav>
+</header>
+
+<div id="home" class="section active">
+  <h1>💻 CODEBATTLE 2025</h1>
+  <div class="content">
+    <h2 style="text-align:center;color:#14ffec;">Conducted by <strong>Sri Eshwar College of Engineering</strong></h2>
+    <p style="font-size:18px;line-height:1.7;margin-top:20px;">CodeBattle is an exciting technical contest designed to spark creativity, problem‑solving, and competitive coding spirit among students. Hosted proudly by <strong>Sri Eshwar College of Engineering</strong>, this contest provides an amazing platform for beginners and advanced coders to showcase their logical skills.</p>
+    <h3>✨ Advantages</h3>
+    <ul style="font-size:18px;line-height:1.8;">
+      <li>✔ Enhances logical thinking</li>
+      <li>✔ Compete with skilled coders</li>
+      <li>✔ Certificate from SECE</li>
+      <li>✔ Boosts resume</li>
+    </ul>
+    <div class="quote">"Programs are meant to be read by humans..."</div>
+    <a class="btn" onclick="showRegister()">🔥 Register for CodeBattle</a>
+  </div>
+</div>
+
+
+<div id="register" class="section">
+  <h1 style="font-size:40px;text-align:center;margin-top:20px;">CodeBattle Registration</h1>
+  <form id="regForm" novalidate>
+  <label style="font-weight:700; margin-top:6px; display:block;">Name</label>
+    <input type="text" id="name" placeholder="Full Name"><div class="error" id="nameError"></div>
+	
+	<label style="font-weight:700; margin-top:6px; display:block;">Email</label>
+    <input type="email" id="email" placeholder="Email"><div class="error" id="emailError"></div>
+	
+	<label style="font-weight:700; margin-top:6px; display:block;">College Name</label>
+    <input type="text" id="college" placeholder="College"><div class="error" id="collegeError"></div>
+    <label style="font-weight:700; margin-top:6px; display:block;">Mobile number</label>
+    <input type="tel" id="mobile" placeholder="Mobile Number"><div class="error" id="mobileError"></div>
+	
+	<label style="font-weight:700; margin-top:6px; display:block;">Programming Language</label>
+    <select id="language"><option value="">-- Select Language --</option><option>C</option><option>C++</option><option>Java</option><option>Python</option></select>
+    <div class="error" id="langError"></div>
+	<label style="font-weight:700; margin-top:6px; display:block;">Experience</label>
+    <input type="number" id="exp" placeholder="Years of Experience"><div class="error" id="expError"></div>
+    <button type="submit">Submit Registration</button>
+  </form>
+</div>
+
+
+<div id="successOverlay" class="success-overlay">
+  <div class="success-card">
+    <h1 id="successTitle">🎉 Registration Successful! 🎉</h1>
+    <p id="successMsgText">Welcome to CodeBattle!</p>
+    <button onclick="goHome()">Go to Home Page</button>
+  </div>
+</div>
+
+<script>
+function showHome(){document.getElementById('home').classList.add('active');document.getElementById('register').classList.remove('active');}
+function showRegister(){document.getElementById('register').classList.add('active');document.getElementById('home').classList.remove('active');}
+
+const form=document.getElementById('regForm');
+form.addEventListener('submit',function(e){e.preventDefault();
+
+let name=document.getElementById('name').value.trim();
+let email=document.getElementById('email').value.trim();
+let college=document.getElementById('college').value.trim();
+let mobile=document.getElementById('mobile').value.trim();
+let lang=document.getElementById('language').value;
+let exp=document.getElementById('exp').value.trim();
+
+let valid=true;
+
+if(name===""){document.getElementById('nameError').textContent="Name is required"; valid=false;} else {document.getElementById('nameError').textContent="";}
+
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if(!emailPattern.test(email)){document.getElementById('emailError').textContent="Enter a valid email"; valid=false;} else {document.getElementById('emailError').textContent="";}
+
+if(college===""){document.getElementById('collegeError').textContent="College name required"; valid=false;} else {document.getElementById('collegeError').textContent="";}
+
+const mobilePattern=/^[0-9]{10}$/;
+if(!mobilePattern.test(mobile)){document.getElementById('mobileError').textContent="Enter valid 10-digit mobile number"; valid=false;} else {document.getElementById('mobileError').textContent="";}
+
+if(lang===""){document.getElementById('langError').textContent="Select a language"; valid=false;} else {document.getElementById('langError').textContent="";}
+
+if(exp==="" || exp<0){document.getElementById('expError').textContent="Enter valid experience"; valid=false;} else {document.getElementById('expError').textContent="";}
+
+if(!valid) return;
+
+localStorage.setItem('cb_name',name);
+localStorage.setItem('cb_email',email);
+localStorage.setItem('cb_college',college);
+localStorage.setItem('cb_mobile',mobile);
+localStorage.setItem('cb_language',lang);
+localStorage.setItem('cb_experience',exp);
+document.getElementById('successOverlay').style.display='flex';
+});
+
+function goHome(){document.getElementById('successOverlay').style.display='none';showHome();}
+</script>
+
+</body>
+</html>
